@@ -342,4 +342,6 @@ tests/                Backend test suite (unit, integration, security)
 docker-compose.yml    Full local stack definition
 Dockerfile            Backend image
 ```
+## Security Event Logging
 
+ZeroShield records security-related events to support activity monitoring and incident investigation. The logging component provides visibility into application behaviour and helps identify potential security issues.

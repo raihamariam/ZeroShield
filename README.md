@@ -137,6 +137,12 @@ cd apps/web && npm test                     # frontend unit/component tests
 cd apps/web && npm run test:e2e             # Playwright, smoke tier — no backend needed
 ```
 
+To run one part of the backend suite, pass its folder to pytest, for example the security and policy tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/security tests/policy
+```
+
 A handful of integration tests opt into real infrastructure (a live RabbitMQ broker, a live Postgres database, a full live-stack Playwright run) and self-skip unless you explicitly set their `ZEROSHIELD_E2E_*` environment variable — see the test files under `tests/integration/` and `apps/web/e2e/`.
 
 ## Configuration
@@ -338,7 +344,7 @@ src/zeroshield/       Python backend (API, CLI, worker, dashboard, domain logic)
 alembic/              Database migrations
 experiments/          Bundled ExperimentDefinition JSON files
 test_data/            Synthetic datasets referenced by experiments
-tests/                Backend test suite (unit, integration, security)
+tests/                Backend test suite (unit, integration, security, policy)
 docker-compose.yml    Full local stack definition
 Dockerfile            Backend image
 ```
